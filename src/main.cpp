@@ -1,11 +1,9 @@
 #include <Arduino.h>
-#include <EEPROM.h>
 #include <esp_now_handling.h>
+#include "../include/secret.h"
 
 // MAC address is 6 bytes
 #define MAC_ADDR_LEN 6
-// PMK for ESP-NOW encryption (must be 16 bytes)
-#define ESP_NOW_PMK "iot_hub_pmk_2024"
 
 // Device info structure
 struct DeviceInfo {
@@ -51,9 +49,6 @@ void setup() {
     
     // Register receive callback
     esp_now_register_recv_cb(esp_now_recv_callback);
-    
-    // Initialize EEPROM for persistence (1024 bytes)
-    EEPROM.begin(1024);
     
     Serial.println("Hub ready");
 }
