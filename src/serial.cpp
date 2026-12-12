@@ -46,18 +46,17 @@ static bool parse_mac(const char *data, uint8_t *mac, const char **payload)
 
 static void handle_setup_serial_msg(const uint8_t *mac, const char *payload)
 {
-    // payload starts with "setup/"
-    const char *p = payload + 7; // "<encryption_key>/<wake_msg>"
-    const char *sep = strchr(p, '/');
+    // payload is "<encryption_key>/<wake_msg>"
+    const char *sep = strchr(payload, '/');
     if (sep == nullptr) return;
 
     DeviceInfo *dev = find_or_create_device(mac);
     if (dev == nullptr) return;
 
-    // encKey a [p, sep), wakeMsg a (sep, end]
-    size_t enc_len = (size_t)(sep - p);
+    // encKey a [payload, sep), wakeMsg a (sep, end]
+    size_t enc_len = (size_t)(sep - payload);
     if (enc_len == 0 || enc_len >= sizeof(dev->encryption_key)) return;
-    memcpy(dev->encryption_key, p, enc_len);
+    memcpy(dev->encryption_key, payload, enc_len);
     dev->encryption_key[enc_len] = '\0';
 
     const char *wake = sep + 1;
@@ -87,7 +86,7 @@ void handle_serial_data(const char *data)
     if (!parse_mac(data, mac, &payload)) return;
 
     if (strncmp(payload, "setup/", 7) == 0) {
-        handle_setup_serial_msg(mac, payload);
+        handle_setup_serial_msg(mac, payload + 7);
     } else if (payload[0] == '"') {
         handle_cmd_serial_msg(mac, payload);
     }
