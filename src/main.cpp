@@ -13,7 +13,6 @@ void setup()
 
     // Subscribe to device events via the helper event dispatcher
     EventDispatcher::getInstance().subscribe(hashString(ESP_NOW_EVENT_RECEIVED_ESP_NOW), onEspNowEvent);
-    EventDispatcher::getInstance().subscribe(hashString(ESP_NOW_EVENT_SERIAL), onEspNowEvent);
 
     Serial.println("Hub ready");
 }

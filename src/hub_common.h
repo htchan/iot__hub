@@ -7,7 +7,6 @@
 
 // Standardized event type names (the helper does not define them).
 #define ESP_NOW_EVENT_RECEIVED_ESP_NOW "received_esp_now"
-#define ESP_NOW_EVENT_SERIAL "received_serial"
 
 #define MAC_ADDR_LEN 6
 
