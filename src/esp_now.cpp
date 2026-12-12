@@ -54,15 +54,8 @@ void onEspNowEvent(const Event &ev)
     esp_now_event_t *msg = &received->event;
     DeviceInfo *dev = find_device_by_mac(received->mac);
 
-    // Forward to host via serial. The line format is
-    // "[<mac>]"key:val","key:val"...". msg_to_string returns a static
-    // buffer, so it is consumed before any further msg_to_string call.
-    char mac_str[18];
-    mac_to_string(received->mac, mac_str);
-    Serial.print('[');
-    Serial.print(mac_str);
-    Serial.print(']');
-    Serial.println(msg_to_string(msg));
+    // Forward to host via serial.
+    send_to_host(received);
 
     // A wake cmd is an esp now msg that contains the wake msg; reply
     // with the cmd stored from serial.
@@ -74,6 +67,18 @@ void onEspNowEvent(const Event &ev)
     free_msg(msg);
     memset(msg, 0, sizeof(*msg));
     free(received);
+}
+
+// Send the received event to the host via serial. The line format is
+// "[<mac>]"key:val","key:val"...".
+void send_to_host(const ReceivedEspNowEvent *received)
+{
+    char mac_str[18];
+    mac_to_string(received->mac, mac_str);
+    Serial.print('[');
+    Serial.print(mac_str);
+    Serial.print(']');
+    Serial.println(msg_to_string(&received->event));
 }
 
 void publish_cmd_msg(DeviceInfo *device)

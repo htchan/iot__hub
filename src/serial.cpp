@@ -77,7 +77,6 @@ static void handle_cmd_serial_msg(const uint8_t *mac, const char *payload)
     if (!string_to_msg(payload, &msg)) return;
     DeviceInfo *dev = find_or_create_device(mac);
     if (dev == nullptr) return;
-    free_msg(&dev->message); // drop previously stored cmd
     dev->message = msg;
 }
 

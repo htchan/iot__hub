@@ -6,8 +6,8 @@
 #include "event.h"
 
 // Standardized event type names (the helper does not define them).
-#define ESP_NOW_EVENT_RECEIVED_ESP_NOW "received_esp_now_event"
-#define ESP_NOW_EVENT_SERIAL "serial"
+#define ESP_NOW_EVENT_RECEIVED_ESP_NOW "received_esp_now"
+#define ESP_NOW_EVENT_SERIAL "received_serial"
 
 #define MAC_ADDR_LEN 6
 
@@ -33,4 +33,5 @@ DeviceInfo *find_device_by_mac(const uint8_t *mac);
 DeviceInfo *find_or_create_device(const uint8_t *mac);
 void publish_cmd_msg(DeviceInfo *device);
 void esp_now_recv_callback(uint8_t *mac_addr, uint8_t *data, uint8_t len);
+void send_to_host(const ReceivedEspNowEvent *received);
 bool is_wake_event(const esp_now_event_t *msg, const char *wake_msg);
